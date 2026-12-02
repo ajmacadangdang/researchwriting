@@ -1,0 +1,1275 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>From Research Question to Research Paper</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --uf-blue:    #003087;
+    --uf-orange:  #FA4616;
+    --uf-dark:    #1a1a2e;
+    --uf-mid:     #0d3561;
+    --accent:     #0057b8;
+    --accent-lt:  #cce0f5;
+    --success-bg: #e6f4ea;
+    --success-bd: #2d6a4f;
+    --success-tx: #1b4332;
+    --error-bg:   #fdecea;
+    --error-bd:   #c62828;
+    --error-tx:   #7f0000;
+    --info-bg:    #e8f1fb;
+    --info-bd:    #0057b8;
+    --info-tx:    #003087;
+    --warn-bg:    #fff8e1;
+    --warn-bd:    #f9a825;
+    --warn-tx:    #5d4037;
+    --bg:         #f4f6fb;
+    --card:       #ffffff;
+    --text:       #1a1a2e;
+    --muted:      #4a5568;
+    --border:     #c9d3e0;
+    --radius:     10px;
+    --shadow:     0 2px 12px rgba(0,0,0,.10);
+    --focus-ring: 0 0 0 3px #FA4616;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 3rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* ── Skip Link ── */
+  .skip-link {
+    position: absolute;
+    top: -60px;
+    left: 1rem;
+    background: var(--uf-blue);
+    color: #fff;
+    padding: .4rem 1rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    z-index: 9999;
+    transition: top .2s;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* ── Header ── */
+  header {
+    width: 100%;
+    max-width: 860px;
+    background: linear-gradient(135deg, var(--uf-blue) 0%, var(--uf-mid) 100%);
+    color: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 2rem 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  header .header-inner { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  header .gator-icon { font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+  header h1 { font-size: 1.55rem; font-weight: 700; line-height: 1.25; }
+  header .subtitle { font-size: .9rem; opacity: .88; font-family: Arial, sans-serif; margin-top: .3rem; }
+
+  /* ── Progress Bar ── */
+  #progress-bar-container {
+    width: 100%;
+    max-width: 860px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: .9rem 1.4rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  #progress-bar-container .pb-label {
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  #progress-track {
+    flex: 1;
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 100px;
+  }
+  #progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--uf-blue), var(--uf-orange));
+    border-radius: 999px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  #progress-steps {
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── Main card ── */
+  main {
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .screen {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem 2.2rem 2.2rem;
+    animation: fadeIn .25s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ── Typography ── */
+  h2 { font-size: 1.35rem; color: var(--uf-blue); margin-bottom: .5rem; }
+  h3 { font-size: 1.1rem; color: var(--uf-mid); margin-bottom: .4rem; }
+  h4 { font-size: 1rem; font-family: Arial, sans-serif; color: var(--text); margin-bottom: .3rem; }
+  p  { margin-bottom: .8rem; }
+  p:last-child { margin-bottom: 0; }
+
+  .section-badge {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    background: var(--uf-orange);
+    color: #fff;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    margin-bottom: .6rem;
+  }
+
+  .screen-intro {
+    font-family: Arial, sans-serif;
+    font-size: .93rem;
+    color: var(--muted);
+    border-left: 4px solid var(--uf-orange);
+    padding-left: .85rem;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ── Stage Explorer ── */
+  .stage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.2rem;
+    list-style: none;
+  }
+  .stage-nav button {
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+    padding: .4rem .85rem;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .stage-nav button:hover,
+  .stage-nav button:focus  { background: var(--accent-lt); border-color: var(--accent); color: var(--accent); outline: none; }
+  .stage-nav button:focus  { box-shadow: var(--focus-ring); }
+  .stage-nav button.active { background: var(--uf-blue); border-color: var(--uf-blue); color: #fff; font-weight: 700; }
+
+  .stage-panel { display: none; }
+  .stage-panel.active { display: block; }
+
+  .stage-card {
+    background: var(--info-bg);
+    border: 1.5px solid var(--info-bd);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+  .stage-card .stage-icon { font-size: 1.8rem; margin-bottom: .4rem; }
+  .stage-card h3 { color: var(--info-tx); }
+  .stage-card .example-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .8rem 1rem;
+    margin-top: .8rem;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+  }
+  .stage-card .example-box strong { color: var(--uf-mid); }
+
+  .stage-status {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .stage-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    margin-right: 3px;
+    transition: background .2s;
+  }
+  .stage-dot.visited { background: var(--uf-blue); }
+
+  /* ── Activities ── */
+  .activity-label {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--uf-orange);
+    margin-bottom: .3rem;
+  }
+
+  .question-prompt {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-bd);
+    border-radius: var(--radius);
+    padding: .9rem 1.1rem;
+    font-family: Arial, sans-serif;
+    font-size: .93rem;
+    color: var(--warn-tx);
+    margin-bottom: 1.2rem;
+  }
+
+  .choices { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
+
+  .choice-btn {
+    text-align: left;
+    padding: .85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    font-family: Georgia, serif;
+    font-size: .93rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    line-height: 1.55;
+  }
+  .choice-btn:hover,
+  .choice-btn:focus  { border-color: var(--accent); background: var(--accent-lt); outline: none; }
+  .choice-btn:focus  { box-shadow: var(--focus-ring); }
+  .choice-btn.correct   { border-color: var(--success-bd); background: var(--success-bg); color: var(--success-tx); }
+  .choice-btn.incorrect { border-color: var(--error-bd);   background: var(--error-bg);   color: var(--error-tx);   }
+  .choice-btn.neutral   { border-color: var(--border);     background: #f9f9f9;            color: var(--muted);      opacity: .75; }
+  .choice-btn:disabled  { cursor: default; }
+
+  /* ── Feedback ── */
+  .feedback-box {
+    display: none;
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.correct {
+    background: var(--success-bg);
+    border: 1.5px solid var(--success-bd);
+    color: var(--success-tx);
+  }
+  .feedback-box.incorrect {
+    background: var(--error-bg);
+    border: 1.5px solid var(--error-bd);
+    color: var(--error-tx);
+  }
+  .feedback-box .fb-title {
+    font-weight: 700;
+    margin-bottom: .3rem;
+    font-size: .95rem;
+  }
+
+  /* ── Source Cards ── */
+  .source-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: 1.2rem; }
+  @media (max-width: 600px) { .source-grid { grid-template-columns: 1fr; } }
+
+  .source-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: .9rem 1rem;
+    background: #fafcff;
+    font-family: Arial, sans-serif;
+    font-size: .84rem;
+    line-height: 1.55;
+  }
+  .source-card .src-badge {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    margin-bottom: .4rem;
+  }
+  .src-journal { background: #e0edff; color: var(--uf-mid); }
+  .src-book    { background: #fff0e0; color: #8b4513; }
+  .src-web     { background: #ffe0e0; color: #8b0000; }
+  .src-report  { background: #e0ffe8; color: var(--success-bd); }
+  .source-card .src-title { font-weight: 700; margin-bottom: .2rem; color: var(--text); }
+  .source-card .src-meta  { color: var(--muted); font-size: .78rem; margin-bottom: .4rem; }
+  .source-card p           { font-size: .84rem; color: var(--muted); margin: 0; }
+
+  .src-eval-buttons { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+  .src-eval-btn {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .src-eval-btn:hover, .src-eval-btn:focus { background: var(--accent-lt); border-color: var(--accent); outline: none; }
+  .src-eval-btn:focus { box-shadow: var(--focus-ring); }
+  .src-eval-btn.selected-relevant    { background: var(--success-bg); border-color: var(--success-bd); color: var(--success-tx); }
+  .src-eval-btn.selected-not-relevant { background: var(--error-bg);   border-color: var(--error-bd);   color: var(--error-tx); }
+
+  /* ── Paragraph choices ── */
+  .para-choice {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    margin-bottom: .8rem;
+    background: #fff;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: .91rem;
+    line-height: 1.65;
+    transition: border-color .15s, background .15s;
+  }
+  .para-choice:hover, .para-choice:focus { border-color: var(--accent); background: var(--accent-lt); outline: none; }
+  .para-choice:focus { box-shadow: var(--focus-ring); }
+  .para-choice.correct   { border-color: var(--success-bd); background: var(--success-bg); }
+  .para-choice.incorrect { border-color: var(--error-bd);   background: var(--error-bg); }
+  .para-choice.neutral   { border-color: var(--border); background: #f9f9f9; opacity: .7; }
+  .para-choice:disabled  { cursor: default; }
+  .para-label {
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+
+  /* ── Revision activity ── */
+  .problem-para {
+    background: #fffbf0;
+    border: 1.5px solid #e6b800;
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    font-family: Georgia, serif;
+    font-size: .93rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+  .problem-para .problem-label {
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #856404;
+    margin-bottom: .4rem;
+  }
+
+  .issue-list { list-style: none; padding: 0; margin-bottom: 1.1rem; }
+  .issue-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: .55rem .7rem;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+    margin-bottom: .4rem;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    background: #fff;
+    transition: background .15s, border-color .15s;
+  }
+  .issue-list li:hover, .issue-list li:focus-within { background: var(--accent-lt); border-color: var(--accent); }
+  .issue-list li input[type="checkbox"] { margin-top: .15rem; flex-shrink: 0; accent-color: var(--uf-blue); width: 16px; height: 16px; cursor: pointer; }
+  .issue-list li input[type="checkbox"]:focus { outline: 3px solid var(--uf-orange); outline-offset: 2px; }
+
+  /* ── Reflection ── */
+  .reflection-area {
+    width: 100%;
+    min-height: 130px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: .8rem 1rem;
+    font-family: Georgia, serif;
+    font-size: .93rem;
+    color: var(--text);
+    resize: vertical;
+    transition: border-color .15s;
+    line-height: 1.6;
+  }
+  .reflection-area:focus { border-color: var(--accent); outline: none; box-shadow: var(--focus-ring); }
+  .char-counter {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--muted);
+    text-align: right;
+    margin-top: .3rem;
+    margin-bottom: .5rem;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: .6rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    text-decoration: none;
+  }
+  .btn:focus { outline: none; box-shadow: var(--focus-ring); }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  .btn-primary { background: var(--uf-blue); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent); }
+  .btn-secondary { background: #fff; color: var(--uf-blue); border: 2px solid var(--uf-blue); }
+  .btn-secondary:hover:not(:disabled) { background: var(--accent-lt); }
+  .btn-orange { background: var(--uf-orange); color: #fff; }
+  .btn-orange:hover:not(:disabled) { background: #d93a0d; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 2px solid var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+  .btn-sm { font-size: .8rem; padding: .4rem 1rem; }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.6rem;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Info / callout boxes ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: .85rem 1.1rem;
+    margin-bottom: 1rem;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+  .callout-info  { background: var(--info-bg);    border-left: 4px solid var(--info-bd);    color: var(--info-tx); }
+  .callout-warn  { background: var(--warn-bg);    border-left: 4px solid var(--warn-bd);    color: var(--warn-tx); }
+  .callout-tip   { background: var(--success-bg); border-left: 4px solid var(--success-bd); color: var(--success-tx); }
+  .callout strong { font-weight: 700; }
+
+  /* ── Score summary ── */
+  .score-box {
+    background: linear-gradient(135deg, var(--uf-blue) 0%, var(--uf-mid) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    text-align: center;
+    margin-bottom: 1.4rem;
+  }
+  .score-box .score-num { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+  .score-box .score-label { font-family: Arial, sans-serif; font-size: .9rem; opacity: .88; margin-top: .3rem; }
+
+  .outcome-list { list-style: none; padding: 0; margin-bottom: 1.2rem; }
+  .outcome-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .6rem .8rem;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+    margin-bottom: .4rem;
+    background: var(--info-bg);
+    border: 1px solid var(--info-bd);
+    color: var(--info-tx);
+  }
+  .outcome-list li .oi { flex-shrink: 0; }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    background: #f8f4ff;
+    border: 1.5px solid #9c6fdb;
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    font-family: Arial, sans-serif;
+    font-size: .83rem;
+    color: #3d1a6e;
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+  }
+  .disclaimer strong { font-weight: 700; }
+
+  /* ── Footer ── */
+  footer {
+    width: 100%;
+    max-width: 860px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 2rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: .8rem;
+  }
+
+  /* ── Utilities ── */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .text-sm  { font-size: .85rem; }
+  .text-muted { color: var(--muted); font-family: Arial, sans-serif; }
+  .mb-1 { margin-bottom: .5rem; }
+  .mb-2 { margin-bottom: 1rem; }
+  .mt-1 { margin-top: .5rem; }
+  .fictional-tag {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: .1rem .4rem;
+    margin-left: .3rem;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+
+  /* ── Welcome screen hero ── */
+  .hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+    margin: 1.3rem 0 1.6rem;
+  }
+  @media (max-width: 540px) { .hero-features { grid-template-columns: 1fr; } }
+  .hero-feat {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: .9rem .8rem;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  .hero-feat .feat-icon { font-size: 1.6rem; margin-bottom: .3rem; }
+  .hero-feat h4 { font-size: .82rem; color: var(--uf-blue); font-weight: 700; margin-bottom: .2rem; }
+  .hero-feat p  { font-size: .78rem; color: var(--muted); margin: 0; }
+
+  .time-est {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .time-est span { font-size: 1.1rem; }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="header-inner">
+    <div class="gator-icon" aria-hidden="true">🐊</div>
+    <div>
+      <h1>From Research Question to Research Paper</h1>
+      <div class="subtitle">An Interactive Self-Paced Learning Activity &nbsp;·&nbsp; University of Florida Graduate Education</div>
+    </div>
+  </div>
+</header>
+
+<div id="progress-bar-container" role="region" aria-label="Your progress">
+  <div class="pb-label" aria-hidden="true">Progress</div>
+  <div id="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Activity progress">
+    <div id="progress-fill"></div>
+  </div>
+  <div id="progress-steps" aria-live="polite" aria-atomic="true">Step 1 of 11</div>
+</div>
+
+<main id="main-content" aria-label="Learning activity">
+
+  <section class="screen active" id="screen-0" aria-labelledby="s0-heading">
+    <span class="section-badge">Welcome</span>
+    <h2 id="s0-heading">Welcome to the Activity</h2>
+    <p class="screen-intro">This activity guides you through the core practices of evidence-based research writing. It is designed for graduate students across all disciplines.</p>
+    <div class="time-est"><span>⏱</span> Estimated time: 10–15 minutes</div>
+    <div class="hero-features" role="list">
+      <div class="hero-feat" role="listitem">
+        <div class="feat-icon" aria-hidden="true">🔍</div>
+        <h4>Explore</h4>
+        <p>Walk through the stages of the research process</p>
+      </div>
+      <div class="hero-feat" role="listitem">
+        <div class="feat-icon" aria-hidden="true">✏️</div>
+        <h4>Practice</h4>
+        <p>Apply real research writing skills with guided feedback</p>
+      </div>
+      <div class="hero-feat" role="listitem">
+        <div class="feat-icon" aria-hidden="true">📝</div>
+        <h4>Reflect</h4>
+        <p>Evaluate a paragraph and plan your own writing strategy</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>How it works:</strong> Click through each step at your own pace. Answer questions, read feedback, and take notes. All examples in this activity are <strong>fictional</strong> and created for learning purposes only. No real citations, authors, or findings are used.
+    </div>
+    <div class="disclaimer" role="note">
+      <strong>⚠️ A note on AI and academic integrity:</strong> AI tools like large language models can help you brainstorm, clarify ideas, or check your writing—but they cannot do your thinking for you, verify sources, or guarantee accuracy. This activity will not write your research paper. If you use AI tools in your coursework, always follow your instructor's guidelines and the <a href="https://it.ufl.edu/ai" style="color:#3d1a6e;" target="_blank" rel="noopener">University of Florida AI-use policies</a>. When in doubt, cite your process and ask your advisor.
+    </div>
+    <div class="callout callout-warn">
+      <strong>📌 Discipline note:</strong> Citation formats, writing conventions, and source expectations vary by field (e.g., APA, MLA, Chicago, Vancouver). Always confirm the requirements for your specific program and assignment.
+    </div>
+    <div class="nav-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="goTo(1)">Begin Activity &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-1" aria-labelledby="s1-heading">
+    <span class="section-badge">Section 1 of 3</span>
+    <h2 id="s1-heading">Explore the Research Process</h2>
+    <p class="screen-intro">Research writing is not a single step—it is a staged process. Each stage builds on the last. Explore each stage below by clicking its button.</p>
+    <div class="callout callout-info"><strong>Instructions:</strong> Click each stage to read a brief explanation and see an example. Try to visit all six stages before continuing.</div>
+    <nav aria-label="Research process stages">
+      <ul class="stage-nav" role="list">
+        <li><button class="active" onclick="showStage(0, this)" aria-pressed="true">1. Identify a Problem</button></li>
+        <li><button onclick="showStage(1, this)" aria-pressed="false">2. Develop a Question</button></li>
+        <li><button onclick="showStage(2, this)" aria-pressed="false">3. Review Literature</button></li>
+        <li><button onclick="showStage(3, this)" aria-pressed="false">4. Organize Evidence</button></li>
+        <li><button onclick="showStage(4, this)" aria-pressed="false">5. Draft</button></li>
+        <li><button onclick="showStage(5, this)" aria-pressed="false">6. Revise</button></li>
+      </ul>
+    </nav>
+    <div id="stage-panels" aria-live="polite" aria-atomic="false">
+      <article class="stage-panel active" id="stage-panel-0" aria-labelledby="sp0-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">🧩</div>
+          <h3 id="sp0-heading">Stage 1: Identify a Problem</h3>
+          <p>Research begins by noticing a gap, contradiction, or unanswered question in existing knowledge. A good research problem is <em>meaningful</em> (it matters to your field), <em>researchable</em> (evidence can address it), and <em>scoped</em> (not so broad it cannot be answered).</p>
+          <div class="example-box" role="note">
+            <strong>Example (fictional context):</strong><br>
+            A graduate student in public health notices that existing studies on community nutrition programs focus almost entirely on urban settings. The <em>gap</em>: limited evidence for rural populations. This gap becomes the foundation for a research problem.
+          </div>
+        </div>
+      </article>
+      <article class="stage-panel" id="stage-panel-1" aria-labelledby="sp1-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">❓</div>
+          <h3 id="sp1-heading">Stage 2: Develop a Research Question</h3>
+          <p>A research question focuses your inquiry. Strong research questions are <em>specific</em>, <em>arguable</em> (they don't have an obvious yes/no answer), and <em>answerable</em> with available evidence. Avoid questions that are purely factual or impossibly broad.</p>
+          <div class="example-box" role="note">
+            <strong>Weak (too broad):</strong> "What are the effects of nutrition programs?"<br><br>
+            <strong>Stronger (focused):</strong> "To what extent do federally funded nutrition education programs reduce food insecurity among rural households with children under age 12?"
+          </div>
+        </div>
+      </article>
+      <article class="stage-panel" id="stage-panel-2" aria-labelledby="sp2-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">📚</div>
+          <h3 id="sp2-heading">Stage 3: Review the Literature</h3>
+          <p>A literature review surveys existing research to understand what is already known, identify debates, and position your argument. Evaluate each source for <em>relevance</em> (does it address your question?) and <em>credibility</em> (is it peer-reviewed, recent, and from a trustworthy outlet?).</p>
+          <div class="example-box" role="note">
+            <strong>Key evaluation questions:</strong><br>
+            • Who are the authors, and what are their credentials?<br>
+            • Where was this published (peer-reviewed journal, government report, blog)?<br>
+            • When was it published? Is it still current for your topic?<br>
+            • Does it directly address your research question?
+          </div>
+        </div>
+      </article>
+      <article class="stage-panel" id="stage-panel-3" aria-labelledby="sp3-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">🗂</div>
+          <h3 id="sp3-heading">Stage 4: Organize Evidence</h3>
+          <p>Before drafting, organize your sources and notes into a logical structure. Group evidence thematically, chronologically, or by argument position. An outline helps ensure your paper builds a coherent argument rather than just summarizing sources one by one.</p>
+          <div class="example-box" role="note">
+            <strong>Common organizational moves:</strong><br>
+            • Cluster sources that agree, disagree, or add nuance<br>
+            • Identify the strongest evidence for each claim<br>
+            • Note gaps where evidence is thin or contested<br>
+            • Plan transitions between sections
+          </div>
+        </div>
+      </article>
+      <article class="stage-panel" id="stage-panel-4" aria-labelledby="sp4-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">✍️</div>
+          <h3 id="sp4-heading">Stage 5: Draft</h3>
+          <p>Drafting means getting ideas down. A strong academic draft does more than summarize sources—it <em>integrates</em> evidence into your own argument. Use signal phrases, explain what each source contributes, and make clear what you, the writer, are claiming.</p>
+          <div class="example-box" role="note">
+            <strong>Key writing moves in a draft:</strong><br>
+            <em>Summarizing:</em> Condensing a source's main idea in your own words.<br>
+            <em>Paraphrasing:</em> Restating a specific passage in your own words and sentence structure.<br>
+            <em>Synthesizing:</em> Connecting ideas from multiple sources to build a point.<br>
+            <em>Making a claim:</em> Stating your own interpretive or argumentative position based on evidence.
+          </div>
+        </div>
+      </article>
+      <article class="stage-panel" id="stage-panel-5" aria-labelledby="sp5-heading">
+        <div class="stage-card">
+          <div class="stage-icon" aria-hidden="true">🔁</div>
+          <h3 id="sp5-heading">Stage 6: Revise</h3>
+          <p>Revision is not just proofreading. It means rethinking clarity, coherence, argumentation, and integration of evidence at the paragraph and whole-paper level. Ask: Does each paragraph have a clear claim? Does evidence support it? Are sources attributed correctly?</p>
+          <div class="example-box" role="note">
+            <strong>Revision checklist (abbreviated):</strong><br>
+            • Does each paragraph have a topic sentence?<br>
+            • Is every source properly attributed and cited?<br>
+            • Are transitions clear between ideas?<br>
+            • Does the conclusion go beyond restating the introduction?<br>
+            • Have you followed your program's citation style?
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="stage-status" aria-live="polite" id="stage-status-text">
+      <span aria-hidden="true">
+        <span class="stage-dot visited" id="dot-0"></span>
+        <span class="stage-dot" id="dot-1"></span>
+        <span class="stage-dot" id="dot-2"></span>
+        <span class="stage-dot" id="dot-3"></span>
+        <span class="stage-dot" id="dot-4"></span>
+        <span class="stage-dot" id="dot-5"></span>
+      </span>
+      <span id="stage-visited-count">1 of 6 stages explored</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(0)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="goTo(2)">Continue to Practice &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-2" aria-labelledby="s2-heading">
+    <span class="section-badge">Section 2 of 3</span>
+    <h2 id="s2-heading">Practice Research Writing</h2>
+    <p class="screen-intro">Now you will apply what you explored. This section has three activities. Read carefully, make a decision, and read the feedback before continuing.</p>
+    <div class="callout callout-warn"><strong>Remember:</strong> All sources and examples in this section are entirely fictional and created for educational purposes. They do not represent real research, real authors, or real publications.</div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(1)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Start Activity 1 &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-3" aria-labelledby="s3-heading">
+    <span class="section-badge">Activity 1 of 3</span>
+    <h2 id="s3-heading">Research Question Challenge</h2>
+    <p class="screen-intro">A focused, researchable question shapes your entire paper. Broad questions lead to unfocused papers; overly narrow questions may have little evidence to draw on.</p>
+    <div class="activity-label">Your Task</div>
+    <div class="question-prompt" role="note">
+      A graduate student in education policy is writing a paper about technology use in K–12 schools. Read the four research questions below. <strong>Select the most focused and researchable question.</strong>
+    </div>
+    <div class="choices" role="group" aria-labelledby="s3-heading">
+      <button class="choice-btn" onclick="checkRQ(this, false, 'rq-fb')" id="rq-a"><strong>A.</strong> How does technology affect education?</button>
+      <button class="choice-btn" onclick="checkRQ(this, false, 'rq-fb')" id="rq-b"><strong>B.</strong> What do teachers think about using computers?</button>
+      <button class="choice-btn" onclick="checkRQ(this, true, 'rq-fb')" id="rq-c"><strong>C.</strong> How does one-to-one laptop program adoption relate to academic achievement gaps between low-income and middle-income students in public middle schools?</button>
+      <button class="choice-btn" onclick="checkRQ(this, false, 'rq-fb')" id="rq-d"><strong>D.</strong> Should all students have laptops?</button>
+    </div>
+    <div class="feedback-box" id="rq-fb" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(2)">&larr; Back</button>
+      <button class="btn btn-primary" id="rq-next" onclick="goTo(4)" disabled>Next Activity &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-4" aria-labelledby="s4-heading">
+    <span class="section-badge">Activity 2 of 3</span>
+    <h2 id="s4-heading">Evidence Evaluation</h2>
+    <p class="screen-intro">Not all sources are equally relevant or credible. For each fictional source below, decide whether it is <strong>Relevant &amp; Credible</strong>, <strong>Credible but Not Relevant</strong>, or <strong>Not Credible</strong> for the research question from Activity 1. Then check your answers.</p>
+    <div class="callout callout-warn mb-2"><strong>⚠️ Fictional sources:</strong> All four sources below are entirely made up for this activity. The authors, journals, publishers, and findings do not exist. <span class="fictional-tag">FICTIONAL</span></div>
+    <div class="activity-label">Research question (from Activity 1):</div>
+    <div class="callout callout-info mb-2" style="font-style:italic;">"How does one-to-one laptop program adoption relate to academic achievement gaps between low-income and middle-income students in public middle schools?"</div>
+    <div class="source-grid" id="source-grid" role="list">
+      <article class="source-card" role="listitem" aria-labelledby="src1-title">
+        <div class="src-badge src-journal">Peer-Reviewed Journal</div>
+        <div class="src-title" id="src1-title">Digital Equity in Classrooms</div>
+        <div class="src-meta">Fictional citation: M. Torres &amp; J. Okafor (2021). <em>Journal of Educational Technology Research</em>, 14(3), 45–68. <span class="fictional-tag">FICTIONAL</span></div>
+        <p>Reports a longitudinal study of one-to-one device programs in 42 public middle schools, finding a 12% reduction in standardized test score gaps between low- and middle-income students over three years.</p>
+        <div class="src-eval-buttons" role="group" aria-label="Evaluate Source 1">
+          <button class="src-eval-btn" onclick="evalSource(this, 1, 'relevant')" id="src1-rel" aria-pressed="false">✅ Relevant &amp; Credible</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 1, 'credible-not')" id="src1-cred" aria-pressed="false">🔶 Credible, Not Relevant</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 1, 'not-credible')" id="src1-no" aria-pressed="false">❌ Not Credible</button>
+        </div>
+      </article>
+      <article class="source-card" role="listitem" aria-labelledby="src2-title">
+        <div class="src-badge src-web">Website / Blog</div>
+        <div class="src-title" id="src2-title">Top 10 Reasons Every Kid Needs a Laptop</div>
+        <div class="src-meta">Fictional citation: TechParentsBlog.net (2022, April 5). No author listed. <span class="fictional-tag">FICTIONAL</span></div>
+        <p>An opinion piece listing general benefits of classroom technology, written by an unidentified blogger. No references to data or peer-reviewed research are provided.</p>
+        <div class="src-eval-buttons" role="group" aria-label="Evaluate Source 2">
+          <button class="src-eval-btn" onclick="evalSource(this, 2, 'relevant')" id="src2-rel" aria-pressed="false">✅ Relevant &amp; Credible</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 2, 'credible-not')" id="src2-cred" aria-pressed="false">🔶 Credible, Not Relevant</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 2, 'not-credible')" id="src2-no" aria-pressed="false">❌ Not Credible</button>
+        </div>
+      </article>
+      <article class="source-card" role="listitem" aria-labelledby="src3-title">
+        <div class="src-badge src-report">Government Report</div>
+        <div class="src-title" id="src3-title">National Trends in K–12 Digital Access</div>
+        <div class="src-meta">Fictional citation: U.S. Dept. of Education, Office of Ed. Tech. (2020). <em>Digital Access Report Series</em>, Vol. 7. <span class="fictional-tag">FICTIONAL</span></div>
+        <p>Presents national survey data on device access in K–12 schools by income level and geography. Does not analyze achievement outcomes directly but provides useful demographic context.</p>
+        <div class="src-eval-buttons" role="group" aria-label="Evaluate Source 3">
+          <button class="src-eval-btn" onclick="evalSource(this, 3, 'relevant')" id="src3-rel" aria-pressed="false">✅ Relevant &amp; Credible</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 3, 'credible-not')" id="src3-cred" aria-pressed="false">🔶 Credible, Not Relevant</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 3, 'not-credible')" id="src3-no" aria-pressed="false">❌ Not Credible</button>
+        </div>
+      </article>
+      <article class="source-card" role="listitem" aria-labelledby="src4-title">
+        <div class="src-badge src-book">Academic Book</div>
+        <div class="src-title" id="src4-title">The History of the Chalkboard in American Schools</div>
+        <div class="src-meta">Fictional citation: R. Ashworth (2005). <em>Educational Tools Across Centuries</em>. University Press of Maplewood. <span class="fictional-tag">FICTIONAL</span></div>
+        <p>A scholarly history of classroom material culture from 1800–2000. Well-cited and published by an academic press, but focuses on historical analog tools rather than digital technology or equity outcomes.</p>
+        <div class="src-eval-buttons" role="group" aria-label="Evaluate Source 4">
+          <button class="src-eval-btn" onclick="evalSource(this, 4, 'relevant')" id="src4-rel" aria-pressed="false">✅ Relevant &amp; Credible</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 4, 'credible-not')" id="src4-cred" aria-pressed="false">🔶 Credible, Not Relevant</button>
+          <button class="src-eval-btn" onclick="evalSource(this, 4, 'not-credible')" id="src4-no" aria-pressed="false">❌ Not Credible</button>
+        </div>
+      </article>
+    </div>
+    <button class="btn btn-secondary" id="check-sources-btn" onclick="checkSources()" style="margin-bottom:1rem;">Check My Evaluations</button>
+    <div class="feedback-box" id="source-fb" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(3)">&larr; Back</button>
+      <button class="btn btn-primary" id="src-next" onclick="goTo(5)" disabled>Next Activity &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-5" aria-labelledby="s5-heading">
+    <span class="section-badge">Activity 3 of 3</span>
+    <h2 id="s5-heading">Synthesis Challenge</h2>
+    <p class="screen-intro">Synthesis means weaving multiple sources into a coherent argument—not just listing what each source said. Read the fictional research findings below, then select the paragraph that best synthesizes them.</p>
+    <div class="callout callout-warn mb-2"><strong>⚠️ Fictional findings:</strong> The following research summaries are entirely invented for educational use. <span class="fictional-tag">FICTIONAL</span></div>
+    <div class="activity-label">The fictional sources say:</div>
+    <div class="callout callout-info mb-2" style="font-size:.88rem;">
+      <strong>Source A</strong> (Torres &amp; Okafor, 2021 [fictional]): One-to-one laptop programs in middle schools reduced standardized test score gaps between low-income and middle-income students by approximately 12% over three years.<br><br>
+      <strong>Source B</strong> (fictional government report, 2020): Device access alone does not predict outcomes; teacher training and reliable internet connectivity are significant co-variables in program effectiveness.<br><br>
+      <strong>Source C</strong> (fictional study, Ndiaye, 2022): Schools that combined one-to-one device programs with structured digital literacy curricula showed more sustained equity gains than those providing devices without instructional support.
+    </div>
+    <div class="activity-label">Select the paragraph that best synthesizes these three sources:</div>
+    <div id="synth-choices" role="group" aria-labelledby="s5-heading">
+      <div tabindex="0" class="para-choice" onclick="checkSynth(this, false, 'synth-fb')" onkeydown="keyChoice(event, this, false, 'synth-fb')" role="radio" aria-checked="false" id="synth-a">
+        <div class="para-label">Option A</div>
+        Torres and Okafor (2021) found that one-to-one laptop programs reduced test score gaps by 12%. A government report (2020) noted that device access alone does not predict outcomes. Ndiaye (2022) found that combining devices with digital literacy curricula led to more sustained gains.
+      </div>
+      <div tabindex="0" class="para-choice" onclick="checkSynth(this, true, 'synth-fb')" onkeydown="keyChoice(event, this, true, 'synth-fb')" role="radio" aria-checked="false" id="synth-b">
+        <div class="para-label">Option B</div>
+        The evidence suggests that one-to-one laptop programs can contribute to reducing academic achievement gaps, but their effectiveness depends on more than device distribution. While Torres and Okafor (2021) documented a meaningful reduction in test score gaps in schools with laptop programs, a federal report (2020) cautions that teacher training and internet access are equally critical variables. Ndiaye (2022) reinforces this point, finding that programs paired with structured digital literacy instruction produced more sustained equity gains. Together, these findings suggest that equity-focused technology initiatives require comprehensive implementation—not technology alone.
+      </div>
+      <div tabindex="0" class="para-choice" onclick="checkSynth(this, false, 'synth-fb')" onkeydown="keyChoice(event, this, false, 'synth-fb')" role="radio" aria-checked="false" id="synth-c">
+        <div class="para-label">Option C</div>
+        One-to-one laptop programs are a proven solution to achievement gaps. Research consistently shows that providing students with devices leads to better academic outcomes and that schools should invest in technology immediately.
+      </div>
+    </div>
+    <div class="feedback-box" id="synth-fb" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn btn-primary" id="synth-next" onclick="goTo(6)" disabled>Continue &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-6" aria-labelledby="s6-heading">
+    <span class="section-badge">Section 3 of 3</span>
+    <h2 id="s6-heading">Evaluate and Improve</h2>
+    <p class="screen-intro">In this section, you will read a flawed fictional research paragraph, identify its problems, and select a stronger revision. Then you will reflect on your own writing practice.</p>
+    <div class="callout callout-warn">The paragraph below is fictional and created specifically to illustrate common writing problems. It does not represent real research. <span class="fictional-tag">FICTIONAL</span></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(5)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="goTo(7)">Begin Evaluation &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-7" aria-labelledby="s7-heading">
+    <span class="section-badge">Evaluate</span>
+    <h2 id="s7-heading">Step 1: Identify the Problems</h2>
+    <p class="screen-intro">Read the fictional paragraph below. It has several weaknesses. Check <strong>all the problems</strong> you can identify, then submit.</p>
+    <div class="problem-para" role="note" aria-label="Fictional paragraph to evaluate">
+      <div class="problem-label">⚠️ Fictional Paragraph (created for educational use)</div>
+      Technology is very important in schools. Smith (2019) says students do better with computers. Another study also found this. Jones (2021) says that "laptops improve grades significantly." Teachers like technology too. Research shows that one-to-one programs are a good idea. In conclusion, schools should use more technology because it helps students learn better.
+    </div>
+    <div class="activity-label">Which problems do you see? Check all that apply:</div>
+    <ul class="issue-list" id="issue-list" aria-label="Paragraph problems checklist">
+      <li><input type="checkbox" id="issue1" value="issue1"><label for="issue1">Vague, unsupported opening claim with no context ("Technology is very important")</label></li>
+      <li><input type="checkbox" id="issue2" value="issue2"><label for="issue2">A source is referenced without a full citation ("Another study also found this")</label></li>
+      <li><input type="checkbox" id="issue3" value="issue3"><label for="issue3">A direct quotation is used without context or explanation ("laptops improve grades significantly")</label></li>
+      <li><input type="checkbox" id="issue4" value="issue4"><label for="issue4">Sources are listed sequentially without synthesis—no argument connects them</label></li>
+      <li><input type="checkbox" id="issue5" value="issue5"><label for="issue5">The conclusion is an unsupported policy recommendation, not a research-based claim</label></li>
+      <li><input type="checkbox" id="issue6" value="issue6"><label for="issue6">The paragraph lacks a clear topic sentence that states its argumentative point</label></li>
+    </ul>
+    <button class="btn btn-secondary" id="check-issues-btn" onclick="checkIssues()">Submit My Answers</button>
+    <div class="feedback-box" id="issues-fb" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(6)">&larr; Back</button>
+      <button class="btn btn-primary" id="issues-next" onclick="goTo(8)" disabled>See Revisions &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-8" aria-labelledby="s8-heading">
+    <span class="section-badge">Improve</span>
+    <h2 id="s8-heading">Step 2: Select the Stronger Revision</h2>
+    <p class="screen-intro">Read both revised versions of the fictional paragraph. Select the one that most effectively addresses the problems you identified.</p>
+    <div class="callout callout-warn mb-2"><strong>⚠️ Fictional sources:</strong> Both paragraphs use invented citations for educational purposes only. <span class="fictional-tag">FICTIONAL</span></div>
+    <div id="revision-choices" role="group" aria-labelledby="s8-heading">
+      <div tabindex="0" class="para-choice" onclick="checkRevision(this, false, 'revision-fb')" onkeydown="keyChoice(event, this, false, 'revision-fb')" role="radio" aria-checked="false" id="rev-a">
+        <div class="para-label">Revision A</div>
+        Technology helps students. Smith (2019) researched this and found positive results. Jones (2021) also agrees that "laptops improve grades significantly." Multiple studies support technology use. Schools that use computers tend to have better outcomes. For these reasons, more technology in schools is recommended.
+      </div>
+      <div tabindex="0" class="para-choice" onclick="checkRevision(this, true, 'revision-fb')" onkeydown="keyChoice(event, this, true, 'revision-fb')" role="radio" aria-checked="false" id="rev-b">
+        <div class="para-label">Revision B</div>
+        One-to-one laptop programs show promise for improving student outcomes, though the strength of that effect depends on how programs are implemented. Smith (2019) found modest academic gains in schools with one-to-one device ratios, while Jones (2021) reported that the gains were most significant when device use was integrated into structured instructional tasks rather than used for independent practice alone. These findings suggest that technology access, while necessary, is not sufficient on its own—program design and teacher support appear to be critical moderating factors. Schools considering one-to-one initiatives should therefore evaluate both device provision and the instructional frameworks that accompany them.
+      </div>
+    </div>
+    <div class="feedback-box" id="revision-fb" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(7)">&larr; Back</button>
+      <button class="btn btn-primary" id="revision-next" onclick="goTo(9)" disabled>Go to Reflection &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-9" aria-labelledby="s9-heading">
+    <span class="section-badge">Reflection</span>
+    <h2 id="s9-heading">Reflect on Your Practice</h2>
+    <p class="screen-intro">Research writing improves when you think critically about your own process. Use the prompts below to record your reflections. When you're done, you can download your notes as a text file.</p>
+    <div class="callout callout-tip mb-2"><strong>💡 Tip:</strong> These notes are for you. Write honestly about where you feel confident and where you need more practice. You are not being graded on this reflection.</div>
+    <div class="mb-2">
+      <label for="reflect1" style="font-family:Arial,sans-serif;font-size:.9rem;font-weight:700;display:block;margin-bottom:.4rem;">1. What is one strength in your current research writing practice?</label>
+      <textarea class="reflection-area" id="reflect1" rows="4" placeholder="For example: I am good at identifying credible sources, but I tend to list them rather than synthesize them into a connected argument." aria-describedby="reflect1-hint"></textarea>
+      <div class="char-counter" id="reflect1-hint" aria-live="polite"><span id="rc1">0</span> characters</div>
+    </div>
+    <div class="mb-2">
+      <label for="reflect2" style="font-family:Arial,sans-serif;font-size:.9rem;font-weight:700;display:block;margin-bottom:.4rem;">2. What is one area of research writing you want to improve, and what will you do differently?</label>
+      <textarea class="reflection-area" id="reflect2" rows="4" placeholder="For example: I want to work on synthesis. Next time, I will group my sources by theme before drafting and use signal phrases to connect their ideas." aria-describedby="reflect2-hint"></textarea>
+      <div class="char-counter" id="reflect2-hint" aria-live="polite"><span id="rc2">0</span> characters</div>
+    </div>
+    <div class="mb-2">
+      <label for="reflect3" style="font-family:Arial,sans-serif;font-size:.9rem;font-weight:700;display:block;margin-bottom:.4rem;">3. How will you verify that your sources are credible and that your use of them is academically appropriate?</label>
+      <textarea class="reflection-area" id="reflect3" rows="4" placeholder="For example: I will check whether each source is peer-reviewed, verify authors' credentials, and confirm I am following my program's citation guidelines." aria-describedby="reflect3-hint"></textarea>
+      <div class="char-counter" id="reflect3-hint" aria-live="polite"><span id="rc3">0</span> characters</div>
+    </div>
+    <hr class="divider">
+    <button class="btn btn-orange" onclick="downloadReflection()">⬇ Download My Notes as Text File</button>
+    <div class="callout callout-info mt-1" style="font-size:.82rem;margin-top:.8rem;">Your notes are stored only in your browser and are not submitted anywhere. The download creates a plain text file on your device.</div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-sm" onclick="goTo(8)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="goTo(10)">See My Summary &rarr;</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-10" aria-labelledby="s10-heading">
+    <span class="section-badge">Complete</span>
+    <h2 id="s10-heading">Activity Complete 🎉</h2>
+    <p class="screen-intro">Well done! Here is a summary of what you practiced in this activity.</p>
+    <div class="score-box" role="region" aria-label="Your score">
+      <div class="score-num" id="final-score">—</div>
+      <div class="score-label">out of 4 practice questions answered correctly</div>
+    </div>
+    <h3 style="margin-bottom:.7rem;">Learning Outcomes Addressed</h3>
+    <ul class="outcome-list" aria-label="Learning outcomes">
+      <li><span class="oi" aria-hidden="true">🎯</span><span><strong>Developed a focused research question</strong> — You compared broad and focused questions and identified the most researchable option.</span></li>
+      <li><span class="oi" aria-hidden="true">🔍</span><span><strong>Evaluated sources for relevance and credibility</strong> — You assessed fictional sources using publication type, authorship, and fit to the research question.</span></li>
+      <li><span class="oi" aria-hidden="true">🧵</span><span><strong>Recognized effective synthesis</strong> — You selected a paragraph that integrates multiple sources into a coherent argument rather than listing them.</span></li>
+      <li><span class="oi" aria-hidden="true">✏️</span><span><strong>Identified writing problems and selected a stronger revision</strong> — You evaluated a flawed paragraph and chose a more academically appropriate version.</span></li>
+      <li><span class="oi" aria-hidden="true">💬</span><span><strong>Reflected on your own writing practice</strong> — You identified strengths, areas for growth, and concrete next steps.</span></li>
+    </ul>
+    <hr class="divider">
+    <div class="callout callout-info">
+      <strong>What to do next:</strong> Apply these strategies to your own research writing. Talk to your faculty advisor or a university writing consultant about your specific discipline's expectations. If you use AI tools, always verify their outputs against primary sources and follow your program's academic integrity policies.
+    </div>
+    <div class="disclaimer" role="note">
+      <strong>⚠️ Reminder:</strong> This activity did not write your paper, generate your research question, or identify your sources for you. All content here is fictional and for skill development only. For discipline-specific guidance, consult your program's writing resources and your advisor. To learn more about UF's AI-use policies, visit <a href="https://it.ufl.edu/ai" style="color:#3d1a6e;" target="_blank" rel="noopener">it.ufl.edu/ai</a>.
+    </div>
+    <div class="nav-row" style="justify-content:center;">
+      <button class="btn btn-secondary" onclick="restartActivity()">↩ Restart Activity</button>
+      <button class="btn btn-orange" onclick="downloadReflection()">⬇ Download My Notes</button>
+    </div>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <p>University of Florida &nbsp;·&nbsp; Graduate Research Writing Activity &nbsp;·&nbsp; All examples are fictional and for educational use only.</p>
+  <p style="margin-top:.3rem;">This activity does not constitute academic advising. Citation conventions vary by discipline—confirm requirements with your program.</p>
+</footer>
+
+<script>
+const TOTAL_STEPS = 11;
+let currentScreen = 0;
+const visitedStages = new Set([0]);
+const scores = { rq: false, sources: false, synth: false, revision: false };
+const sourceAnswers = { 1: 'relevant', 2: 'not-credible', 3: 'credible-not', 4: 'credible-not' };
+const sourceSelections = {};
+
+function goTo(n) {
+  if (n === 10) computeScore();
+  document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.setAttribute('aria-hidden','true'); });
+  const target = document.getElementById('screen-' + n);
+  target.classList.add('active');
+  target.removeAttribute('aria-hidden');
+  currentScreen = n;
+  updateProgress(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const heading = target.querySelector('h2');
+  if (heading) { heading.setAttribute('tabindex','-1'); heading.focus(); }
+}
+
+function updateProgress(n) {
+  const pct = Math.round((n / (TOTAL_STEPS - 1)) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-track').setAttribute('aria-valuenow', pct);
+  document.getElementById('progress-steps').textContent = 'Step ' + (n + 1) + ' of ' + TOTAL_STEPS;
+}
+
+function showStage(idx, btn) {
+  document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stage-nav button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  document.getElementById('stage-panel-' + idx).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
+  visitedStages.add(idx);
+  for (let i = 0; i < 6; i++) {
+    const dot = document.getElementById('dot-' + i);
+    if (visitedStages.has(i)) dot.classList.add('visited');
+  }
+  const count = visitedStages.size;
+  document.getElementById('stage-visited-count').textContent = count + ' of 6 stage' + (count === 1 ? '' : 's') + ' explored';
+}
+
+function checkRQ(btn, isCorrect, fbId) {
+  document.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; b.classList.add('neutral'); });
+  btn.classList.remove('neutral');
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = '<div class="fb-title">✅ Correct — Option C is the strongest research question.</div><p>Option C is specific (it names a population, setting, and outcome), arguable (evidence could support or complicate the relationship), and researchable with available data.</p><p><strong>Why the others are weaker:</strong><br><strong>A</strong> ("How does technology affect education?") is far too broad.<br><strong>B</strong> ("What do teachers think about using computers?") addresses opinion rather than outcomes and lacks focus on achievement gaps.<br><strong>D</strong> ("Should all students have laptops?") is a policy opinion question, not a researchable empirical question.</p>';
+    scores.rq = true;
+  } else {
+    btn.classList.add('incorrect');
+    fb.className = 'feedback-box show incorrect';
+    fb.innerHTML = '<div class="fb-title">🔁 Not quite — take another look.</div><p>The best answer is <strong>Option C</strong>. It is specific (names a population, setting, and measurable outcome), arguable, and researchable with existing data sources. Your selection is weaker because it is either too broad, too opinion-based, or not empirically testable.</p>';
+  }
+  document.getElementById('rq-next').disabled = false;
+}
+
+function evalSource(btn, srcNum, choice) {
+  ['rel','cred','no'].forEach(s => {
+    const b = document.getElementById('src' + srcNum + '-' + s);
+    b.classList.remove('selected-relevant','selected-not-relevant');
+    b.setAttribute('aria-pressed','false');
+  });
+  btn.classList.add(choice === 'relevant' ? 'selected-relevant' : 'selected-not-relevant');
+  btn.setAttribute('aria-pressed','true');
+  sourceSelections[srcNum] = choice;
+  if (Object.keys(sourceSelections).length === 4) document.getElementById('check-sources-btn').disabled = false;
+}
+
+function checkSources() {
+  if (Object.keys(sourceSelections).length < 4) {
+    const fb = document.getElementById('source-fb');
+    fb.className = 'feedback-box show incorrect';
+    fb.innerHTML = '<div class="fb-title">⚠️ Please evaluate all four sources before checking.</div>';
+    return;
+  }
+  let correct = 0;
+  const correctLabels = { 'relevant': 'Relevant & Credible', 'credible-not': 'Credible but Not Relevant', 'not-credible': 'Not Credible' };
+  const explanations = {
+    1: 'Peer-reviewed, directly addresses the research question, and reports longitudinal data. ✅ Relevant & Credible.',
+    2: 'Written by an unidentified author on a personal blog with no citations. ❌ Not Credible.',
+    3: 'A credible government report, but it does not directly measure achievement outcomes. 🔶 Credible but Not Directly Relevant—useful as context.',
+    4: 'A well-published academic book, but it focuses on historical analog tools, not digital equity. 🔶 Credible but Not Relevant.'
+  };
+  const results = [];
+  for (let i = 1; i <= 4; i++) {
+    const sel = sourceSelections[i], ans = sourceAnswers[i], isOk = sel === ans;
+    if (isOk) correct++;
+    results.push('<strong>Source ' + i + ':</strong> You selected <em>' + correctLabels[sel] + '</em>. ' + (isOk ? '✅ ' : '🔁 Correct: <em>' + correctLabels[ans] + '</em>. ') + explanations[i]);
+  }
+  if (correct >= 3) scores.sources = true;
+  const fb = document.getElementById('source-fb');
+  fb.className = 'feedback-box show ' + (correct >= 3 ? 'correct' : 'incorrect');
+  fb.innerHTML = '<div class="fb-title">' + (correct >= 3 ? '✅ ' : '🔁 ') + correct + ' of 4 evaluations correct.</div><ul style="padding-left:1.2rem;margin-top:.5rem;">' + results.map(r => '<li style="margin-bottom:.6rem;">' + r + '</li>').join('') + '</ul><p style="margin-top:.7rem;"><strong>Key takeaway:</strong> Credibility and relevance are both required. Always ask: does this source speak to my specific research question?</p>';
+  document.getElementById('src-next').disabled = false;
+  document.getElementById('check-sources-btn').disabled = true;
+}
+
+function checkSynth(el, isCorrect, fbId) {
+  document.querySelectorAll('#synth-choices .para-choice').forEach(c => { c.classList.add('neutral'); c.setAttribute('aria-checked','false'); c.setAttribute('tabindex','-1'); c.onclick = null; c.onkeydown = null; });
+  el.classList.remove('neutral');
+  el.setAttribute('aria-checked','true');
+  el.setAttribute('tabindex','0');
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = '<div class="fb-title">✅ Correct — Option B is the best synthesis.</div><p>Option B opens with an arguable claim, integrates all three sources by connecting their ideas rather than listing them, and ends with a takeaway the writer—not just the sources—is making.</p><p><strong>Why the others are weaker:</strong><br><strong>Option A</strong> is a source-by-source summary—annotation, not synthesis.<br><strong>Option C</strong> overstates the evidence ("proven solution") and makes an unqualified policy recommendation without acknowledging nuance.</p>';
+    scores.synth = true;
+  } else {
+    el.classList.add('incorrect');
+    fb.className = 'feedback-box show incorrect';
+    fb.innerHTML = '<div class="fb-title">🔁 Not quite — Option B is the strongest synthesis.</div><p>Option B opens with a focused claim, connects all three sources into an argument, and ends with the writer\'s own interpretive conclusion. Good synthesis goes beyond reporting—it uses sources as evidence for a point you are making.</p>';
+  }
+  document.getElementById('synth-next').disabled = false;
+}
+
+function checkIssues() {
+  const checked = Array.from(document.querySelectorAll('#issue-list input:checked')).map(i => i.value);
+  const all = ['issue1','issue2','issue3','issue4','issue5','issue6'];
+  const missed = all.filter(i => !checked.includes(i));
+  const names = { issue1:'Vague unsupported opening', issue2:'Unnamed reference', issue3:'Unexplained direct quotation', issue4:'Sequential listing without synthesis', issue5:'Unsupported policy conclusion', issue6:'Missing topic sentence' };
+  const fb = document.getElementById('issues-fb');
+  if (missed.length === 0) {
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = '<div class="fb-title">✅ Excellent — you identified all six problems!</div><p>All six issues are present: a vague opening, an unnamed source, an unexplained quotation, lack of synthesis, an unsupported conclusion, and no clear topic sentence. These are among the most common weaknesses in early research writing drafts.</p>';
+    scores.revision = true;
+  } else if (checked.length >= 4) {
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = '<div class="fb-title">✅ Good catch — you found most of the problems.</div><p>You missed: <strong>' + missed.map(i => names[i]).join(', ') + '</strong>. All six issues together undermine the paragraph\'s clarity and argumentative strength.</p>';
+    scores.revision = true;
+  } else {
+    fb.className = 'feedback-box show incorrect';
+    fb.innerHTML = '<div class="fb-title">🔁 You found some problems, but not all of them.</div><p>You missed: <strong>' + missed.map(i => names[i]).join(', ') + '</strong>. Try to look at both what is said and how it is said.</p>';
+  }
+  document.getElementById('check-issues-btn').disabled = true;
+  document.getElementById('issues-next').disabled = false;
+  document.querySelectorAll('#issue-list input').forEach(i => i.disabled = true);
+}
+
+function checkRevision(el, isCorrect, fbId) {
+  document.querySelectorAll('#revision-choices .para-choice').forEach(c => { c.classList.add('neutral'); c.setAttribute('aria-checked','false'); c.setAttribute('tabindex','-1'); c.onclick = null; c.onkeydown = null; });
+  el.classList.remove('neutral');
+  el.setAttribute('aria-checked','true');
+  el.setAttribute('tabindex','0');
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = '<div class="fb-title">✅ Correct — Revision B is the stronger paragraph.</div><p>Revision B opens with a specific, arguable claim; uses named sources with context; explains what the evidence means; synthesizes findings into a connected argument; and ends with the writer\'s own reasoned conclusion.</p><p><strong>Why Revision A is still weak:</strong> It retained the same surface structure—a list of sources with minor editing. It still lacks synthesis, still uses an unexplained direct quotation, and still concludes with an unsupported recommendation.</p>';
+  } else {
+    el.classList.add('incorrect');
+    fb.className = 'feedback-box show incorrect';
+    fb.innerHTML = '<div class="fb-title">🔁 Not quite — Revision B is the stronger paragraph.</div><p>Revision A improved the surface-level language slightly but did not fix the structural problems: no clear topic sentence, an unexplained direct quotation, and sources listed without synthesis. Revision B opens with a clear, arguable claim and integrates sources into a coherent argument.</p>';
+  }
+  document.getElementById('revision-next').disabled = false;
+}
+
+function keyChoice(event, el, isCorrect, fbId) {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); el.click(); }
+}
+
+['reflect1','reflect2','reflect3'].forEach((id, i) => {
+  document.getElementById(id).addEventListener('input', function() {
+    document.getElementById('rc' + (i+1)).textContent = this.value.length;
+  });
+});
+
+function downloadReflection() {
+  const r1 = document.getElementById('reflect1').value.trim() || '(no response entered)';
+  const r2 = document.getElementById('reflect2').value.trim() || '(no response entered)';
+  const r3 = document.getElementById('reflect3').value.trim() || '(no response entered)';
+  const content = ['========================================','FROM RESEARCH QUESTION TO RESEARCH PAPER','Reflection Notes','University of Florida Graduate Education','========================================','Downloaded: ' + new Date().toLocaleString(),'','1. What is one strength in your current research writing practice?','---',r1,'','2. What is one area of research writing you want to improve, and what will you do differently?','---',r2,'','3. How will you verify that your sources are credible and that your use of them is academically appropriate?','---',r3,'','========================================','NOTE: This activity used entirely fictional examples for educational purposes.','No real citations, authors, or findings were used.','For UF AI-use policies, visit: https://it.ufl.edu/ai','========================================'].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type:'text/plain'}));
+  a.download = 'research-writing-reflection.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+function computeScore() {
+  document.getElementById('final-score').textContent = [scores.rq, scores.sources, scores.synth, scores.revision].filter(Boolean).length;
+}
+
+function restartActivity() {
+  scores.rq = scores.sources = scores.synth = scores.revision = false;
+  visitedStages.clear(); visitedStages.add(0);
+  Object.keys(sourceSelections).forEach(k => delete sourceSelections[k]);
+  document.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; b.className = 'choice-btn'; });
+  ['rq-fb','source-fb','synth-fb','revision-fb','issues-fb'].forEach(id => { const el = document.getElementById(id); if(el){el.className='feedback-box';el.innerHTML='';} });
+  ['rq-next','src-next','synth-next','revision-next','issues-next'].forEach(id => document.getElementById(id).disabled = true);
+  document.getElementById('check-issues-btn').disabled = false;
+  document.getElementById('check-sources-btn').disabled = false;
+  for (let i = 1; i <= 4; i++) ['rel','cred','no'].forEach(s => { const b = document.getElementById('src'+i+'-'+s); if(b){b.className='src-eval-btn';b.setAttribute('aria-pressed','false');} });
+  document.querySelectorAll('#issue-list input').forEach(i => { i.checked = false; i.disabled = false; });
+  document.querySelectorAll('#synth-choices .para-choice').forEach(c => { c.className='para-choice'; c.setAttribute('aria-checked','false'); c.setAttribute('tabindex','0'); c.onclick = function(){ checkSynth(this, c.id==='synth-b', 'synth-fb'); }; c.onkeydown = function(e){ keyChoice(e,this,c.id==='synth-b','synth-fb'); }; });
+  document.querySelectorAll('#revision-choices .para-choice').forEach(c => { c.className='para-choice'; c.setAttribute('aria-checked','false'); c.setAttribute('tabindex','0'); c.onclick = function(){ checkRevision(this, c.id==='rev-b', 'revision-fb'); }; c.onkeydown = function(e){ keyChoice(e,this,c.id==='rev-b','revision-fb'); }; });
+  document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('stage-panel-0').classList.add('active');
+  document.querySelectorAll('.stage-nav button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  document.querySelector('.stage-nav button').classList.add('active');
+  document.querySelector('.stage-nav button').setAttribute('aria-pressed','true');
+  for (let i = 0; i < 6; i++) { const d = document.getElementById('dot-'+i); if(d) d.classList.remove('visited'); }
+  document.getElementById('dot-0').classList.add('visited');
+  document.getElementById('stage-visited-count').textContent = '1 of 6 stages explored';
+  ['reflect1','reflect2','reflect3'].forEach((id,i) => { document.getElementById(id).value=''; document.getElementById('rc'+(i+1)).textContent='0'; });
+  goTo(0);
+}
+
+updateProgress(0);
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
